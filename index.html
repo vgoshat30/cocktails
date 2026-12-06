@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מה שותים הערב?</title>
+<meta name="description" content="תפריט הקוקטיילים של הבר בבית">
+<meta property="og:title" content="מה שותים הערב?">
+<meta property="og:description" content="תפריט הקוקטיילים של הבר בבית. בוחרים כוס ומזמינים.">
+<meta name="theme-color" content="#E4ECEA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 10h48L32 36z' fill='%23F2A9B8' stroke='%2317304B' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M32 36v18M20 56h24' stroke='%2317304B' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Karantina:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ice:#E4ECEA;
+  --frost:#F6F9F8;
+  --ink:#17304B;
+  --slate:#566676;
+  --line:#CBD8D5;
+  --shelf-top:#F4F8F7;
+  --shelf-bot:#B9C9C5;
+  --display:"Karantina","Assistant",system-ui,sans-serif;
+  --body:"Assistant",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html:has(dialog[open]){overflow:hidden}
+body{margin:0;background:var(--ice);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* ---------- header ---------- */
+.top{max-width:1100px;margin:0 auto;padding:34px 20px 0}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(82px,23vw,176px);line-height:.8;margin:0;letter-spacing:-.005em}
+.lede{max-width:34ch;color:var(--slate);margin:16px 0 20px;font-size:18px;line-height:1.45}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:700 17px/1 var(--body);padding:0 22px;min-height:50px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .15s,color .15s}
+.btn.primary{background:var(--ink);color:var(--frost)}
+.btn:disabled{opacity:.5;cursor:default}
+@media (hover:hover){
+  .btn:not(.primary):hover{background:var(--frost)}
+  .btn.primary:hover{background:#21436a}
+}
+
+/* ---------- filters ---------- */
+.filters{max-width:1100px;margin:30px auto 0;padding:0 20px;display:grid;gap:10px}
+.frow{display:flex;align-items:center;gap:12px;min-width:0}
+.frow-label{flex:0 0 3.4em;font-size:15px;font-weight:600;color:var(--slate)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:3px;margin:-3px;min-width:0}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font:600 16px/1 var(--body);padding:0 15px;min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--frost);color:var(--ink);cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--frost)}
+.count{max-width:1100px;margin:22px auto 0;padding:0 20px;font-size:15px;color:var(--slate)}
+.count button{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* ---------- shelves ---------- */
+.bar{max-width:1100px;margin:0 auto;padding:18px 20px 30px}
+.shelves{display:grid;grid-template-columns:repeat(2,1fr);column-gap:0;row-gap:34px;list-style:none;margin:0;padding:0}
+@media (min-width:640px){.shelves{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:960px){.shelves{grid-template-columns:repeat(4,1fr)}}
+.shelves li[hidden]{display:none}
+.drink{appearance:none;background:none;border:0;padding:0;margin:0;width:100%;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;-webkit-tap-highlight-color:transparent}
+.drink:focus-visible{outline:none}
+.glass-wrap{display:block;width:min(150px,78%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.glass-wrap svg{display:block;width:100%;height:auto;overflow:visible}
+.drink:focus-visible .glass-wrap{outline:3px solid var(--ink);outline-offset:6px;border-radius:14px}
+@media (hover:hover){.drink:hover .glass-wrap{transform:translateY(-6px) rotate(-2deg)}}
+.drink.flash .glass-wrap{transform:translateY(-10px) scale(1.06)}
+.shelf{display:block;align-self:stretch;height:9px;margin-top:-2px;background:linear-gradient(var(--shelf-top),var(--shelf-bot));box-shadow:0 12px 14px -12px rgba(23,48,75,.55)}
+.d-en{display:block;font-family:var(--display);font-weight:700;font-size:31px;line-height:.95;margin-top:14px;padding:0 6px}
+.d-he{display:block;font-size:15px;color:var(--slate);margin-top:2px}
+.d-meta{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:7px;font-size:14px;font-weight:600}
+.str{display:inline-flex;gap:2px}
+.str i{display:block;width:6px;height:13px;border-radius:2px;background:var(--line)}
+.str i.on{background:var(--ink)}
+.empty{text-align:center;padding:40px 10px;color:var(--slate)}
+.empty[hidden]{display:none}
+
+footer{max-width:1100px;margin:0 auto;padding:10px 20px 48px;font-size:14px;color:var(--slate)}
+footer p{max-width:60ch;margin:0}
+
+/* ---------- glass art animation ---------- */
+.anim .liq{transform-box:fill-box;transform-origin:50% 100%;animation:rise 1s cubic-bezier(.25,.8,.25,1) both;animation-delay:var(--d,0ms)}
+.anim .garn{animation:fade .45s ease-out both;animation-delay:calc(var(--d,0ms) + .75s)}
+.layer{transform-box:fill-box;transform-origin:50% 100%;animation:rise .45s cubic-bezier(.3,.7,.3,1) both;animation-delay:var(--d,0ms)}
+.layers-garn{animation:fade .4s ease-out both;animation-delay:var(--gd,0ms)}
+.mixed{animation:blend .8s ease both;animation-delay:var(--md,0ms)}
+@keyframes blend{from{opacity:0}}
+@keyframes rise{from{transform:scaleY(0)}}
+@keyframes fade{from{opacity:0;transform:translateY(-4px)}}
+
+/* ---------- dialogs ---------- */
+dialog.sheet{padding:0;border:0;width:100%;max-width:640px;max-height:94dvh;margin:auto auto 0;border-radius:26px 26px 0 0;background:var(--frost);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+@media (min-width:720px){dialog.sheet{margin:auto;border-radius:26px;max-height:90dvh}}
+dialog.sheet::backdrop{background:rgba(23,48,75,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+dialog.sheet[open]{animation:up .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(48px);opacity:0}}
+.close{position:absolute;top:12px;left:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(246,249,248,.85);color:var(--ink);font-size:28px;line-height:1;cursor:pointer;display:grid;place-items:center}
+
+.s-hero{position:relative;background:var(--tint,#E9EFEE);padding:34px 20px 0;display:flex;flex-direction:column;align-items:center}
+.s-hero .glass-wrap{width:min(200px,50vw)}
+.s-hero .shelf{margin-inline:-20px;align-self:stretch}
+.seg{position:absolute;top:14px;right:14px;z-index:2;display:flex;padding:3px;border-radius:999px;background:rgba(246,249,248,.85)}
+.seg button{appearance:none;border:0;background:none;font:600 15px/1 var(--body);padding:0 14px;min-height:38px;border-radius:999px;cursor:pointer;color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--frost)}
+.s-body{padding:22px 22px 8px}
+.s-name{font-family:var(--display);font-weight:700;font-size:clamp(56px,15vw,80px);line-height:.85;margin:0;text-align:right}
+.s-he{color:var(--slate);margin:4px 0 12px;font-size:18px}
+.s-desc{font-size:19px;line-height:1.5;max-width:40ch;margin:0 0 20px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin:0;border-block:1.5px solid var(--line)}
+.facts div{padding:11px 0}
+.facts div+div{border-right:1.5px solid var(--line);padding-right:12px}
+.facts dt{font-size:14px;color:var(--slate)}
+.facts dd{margin:0;font-weight:700;font-size:17px;line-height:1.3}
+.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:16px 0 7px}
+.meter span{display:block;height:100%;width:var(--w);background:var(--ink);border-radius:5px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.meter-note{font-size:15px;color:var(--slate);margin:0}
+.s-body h3{font-size:15px;font-weight:600;color:var(--slate);margin:24px 0 4px}
+.ings{list-style:none;margin:0;padding:0}
+.ings li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:17px}
+.sw{flex:0 0 auto;width:18px;height:18px;border-radius:5px;background:var(--sw);box-shadow:inset 0 0 0 1.5px rgba(23,48,75,.18)}
+.sw.leaf{border-radius:0 60% 0 60%}
+.amt{margin-inline-start:auto;color:var(--slate);font-variant-numeric:tabular-nums;white-space:nowrap}
+.garnish{margin:12px 0 0;font-size:16px}
+.note{margin:14px 0 0;padding:11px 14px;border-radius:12px;background:#F8EDCB;color:#4F3B0C;font-size:15px}
+.method{margin-top:18px;border-top:1.5px solid var(--line)}
+.method summary{cursor:pointer;font-weight:700;padding:14px 0;list-style-position:inside}
+.method ol{margin:0 0 12px;padding-inline-start:1.4em}
+.method li{margin-bottom:6px}
+.s-nav{position:sticky;bottom:0;display:flex;justify-content:space-between;gap:10px;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(rgba(246,249,248,0),var(--frost) 35%)}
+.s-nav .btn{min-height:46px;padding:0 18px;background:var(--frost)}
+
+/* quiz */
+.q-body{padding:30px 22px calc(26px + env(safe-area-inset-bottom))}
+.q-step{font-size:15px;color:var(--slate);margin:0 0 4px}
+.q-title{font-family:var(--display);font-weight:700;font-size:clamp(50px,13vw,68px);line-height:.9;margin:0 0 18px}
+.opt{display:block;width:100%;text-align:right;padding:15px 18px;margin:0 0 10px;border:2px solid var(--line);border-radius:18px;background:#fff;cursor:pointer;font-family:var(--body)}
+.opt b{display:block;font-size:20px;line-height:1.25}
+.opt span{display:block;font-size:15px;color:var(--slate)}
+@media (hover:hover){.opt:hover{border-color:var(--ink)}}
+.q-result{display:flex;gap:16px;align-items:center;margin-bottom:12px}
+.q-result .glass-wrap{width:110px;flex:0 0 auto}
+.q-result h3{font-family:var(--display);font-weight:700;font-size:48px;line-height:.9;margin:0}
+.q-result p{margin:6px 0 0;font-size:16px}
+.q-note{font-size:15px;color:var(--slate);margin:0 0 14px}
+.q-alts{display:flex;gap:10px;margin:8px 0 22px}
+.q-alt{flex:1;display:flex;flex-direction:column;align-items:center;padding:12px 6px 10px;border:2px solid var(--line);border-radius:18px;background:#fff;cursor:pointer}
+.q-alt .glass-wrap{width:64px}
+.q-alt b{font-family:var(--display);font-size:26px;line-height:1;margin-top:6px}
+.q-row{display:flex;gap:10px;flex-wrap:wrap}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>מה שותים הערב?</h1>
+  <p class="lede"><span id="total">13</span> קוקטיילים שאפשר להזמין מהבר. לוחצים על כוס כדי לראות מה יש בה.</p>
+  <div class="actions">
+    <button class="btn primary" id="helpBtn" type="button">עזרו לי לבחור</button>
+    <button class="btn" id="luckyBtn" type="button">הפתיעו אותי</button>
+  </div>
+</header>
+
+<section class="filters" aria-label="סינון">
+  <div class="frow"><span class="frow-label" id="lbl-taste">טעם</span><div class="chips" data-group="taste" role="group" aria-labelledby="lbl-taste"></div></div>
+  <div class="frow"><span class="frow-label" id="lbl-base">בסיס</span><div class="chips" data-group="base" role="group" aria-labelledby="lbl-base"></div></div>
+  <div class="frow"><span class="frow-label" id="lbl-tier">חוזק</span><div class="chips" data-group="tier" role="group" aria-labelledby="lbl-tier"></div></div>
+</section>
+
+<p class="count" id="count" aria-live="polite"></p>
+
+<main class="bar">
+  <ul class="shelves" id="grid"></ul>
+  <p class="empty" id="empty" hidden>אין קוקטייל שמתאים לכל הסינונים יחד. <button type="button" class="btn" id="emptyReset" style="margin-top:12px">ניקוי סינון</button></p>
+</main>
+
+<footer>
+  <p>החוזק מחושב לפי אחוז אלכוהול טיפוסי לכל רכיב: ג׳ין, רום, וודקה וטקילה 40%, קמפרי 25%, אפרול ופרוסקו 11%. ההשוואה היא לבקבוק בירה של 330 מ״ל ו-5% אלכוהול. המספרים הם הערכה בלבד.</p>
+</footer>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sName">
+  <button class="close" type="button" data-close aria-label="סגירה">×</button>
+  <div class="s-hero" id="sHero"></div>
+  <div class="s-body" id="sBody"></div>
+  <nav class="s-nav">
+    <button class="btn" type="button" id="prevBtn">הקודם</button>
+    <button class="btn" type="button" id="nextBtn">הבא</button>
+  </nav>
+</dialog>
+
+<dialog class="sheet" id="quiz" aria-label="עזרה בבחירה">
+  <button class="close" type="button" data-close aria-label="סגירה">×</button>
+  <div class="q-body" id="qBody"></div>
+</dialog>
+
+<script>
+/* ===================== data ===================== */
+const ING = {
+  gin:{he:'ג׳ין', c:'#E3EEF0', abv:.40},
+  rumL:{he:'רום לבן', c:'#ECEEE2', abv:.40},
+  rumD:{he:'רום כהה', c:'#8B4A22', abv:.40},
+  vodka:{he:'וודקה', c:'#E6EEF2', abv:.40},
+  vodkaC:{he:'וודקה הדרים', c:'#EEF1D6', abv:.40},
+  tequila:{he:'טקילה', c:'#F0E3AE', abv:.40},
+  tripleSec:{he:'טריפל סק', c:'#F1EBD3', abv:.30},
+  curacao:{he:'בלו קורסאו', c:'#1F93D1', abv:.22},
+  campari:{he:'קמפרי', c:'#C61F31', abv:.25},
+  aperol:{he:'אפרול', c:'#EE6A24', abv:.11},
+  prosecco:{he:'פרוסקו', c:'#F1E4A6', abv:.11},
+  vermouth:{he:'ורמוט מתוק', c:'#7B2C1F', abv:.16},
+  kahlua:{he:'קלואה (ליקר קפה)', c:'#3A2216', abv:.20},
+  lime:{he:'מיץ ליים', c:'#BFDE8A'},
+  lemon:{he:'מיץ לימון', c:'#F2E58F'},
+  syrup:{he:'סירופ סוכר', c:'#F3ECD9'},
+  lemonade:{he:'לימונדה', c:'#F6EDA8'},
+  pineapple:{he:'מיץ אננס', c:'#F4CD4F'},
+  cocoMilk:{he:'חלב קוקוס', c:'#FBF8F0'},
+  cocoCream:{he:'קרם קוקוס', c:'#F5EEDD'},
+  cranberry:{he:'מיץ חמוציות', c:'#B21E40'},
+  soda:{he:'סודה', c:'#DDEFF3'},
+  cream:{he:'שמנת', c:'#FBF5E8'},
+  espresso:{he:'אספרסו', c:'#2B170D'},
+  eggWhite:{he:'חלבון ביצה', c:'#F7F3E6'},
+  cucumber:{he:'מלפפון', c:'#9CCB7A', leaf:true},
+  mint:{he:'עלי נענע', c:'#4E9A4B', leaf:true},
+  basil:{he:'בזיליקום', c:'#3F8A3C', leaf:true},
+  tomato:{he:'מיץ עגבניות', c:'#C8402E'},
+  tabasco:{he:'טבסקו', c:'#B3261E'},
+  worcester:{he:'רוטב ווסטרשייר', c:'#4A3020'},
+  pepper:{he:'פלפל שחור', c:'#3A3A3A'},
+  salt:{he:'מלח', c:'#FFFFFF'},
+};
+
+const TASTE = {fresh:'רענן וחמצמץ', tropical:'טרופי', bitter:'מריר', creamy:'קפה וקרם', savory:'מלוח וחריף'};
+const BASE  = {gin:'ג׳ין', rum:'רום', vodka:'וודקה', tequila:'טקילה', aperitivo:'אפריטיף איטלקי'};
+const TIER  = {1:'קליל', 2:'בינוני', 3:'חזק'};
+
+const DRINKS = [
+  {id:'eastside', en:'Eastside', he:'איסטסייד', glass:'coupe', color:'#D3E8AE', base:'gin', taste:['fresh'],
+   desc:'ג׳ין עם ליים, מלפפון ונענע. חמצמץ, ירוק ורענן.',
+   ings:[{k:'cucumber',qty:'3 פרוסות'},{k:'mint',qty:''},{k:'gin',ml:60},{k:'lime',ml:30},{k:'syrup',ml:22.5}],
+   art:['cucumber'],
+   method:['מועכים מלפפון ונענע בתוך שייקר.','מוסיפים ג׳ין, מיץ ליים, סירופ סוכר וקרח.','מנערים.','מסננים לכוס קופה.']},
+  {id:'basil-smash', en:'Basil Smash', he:'בזיל סמאש', glass:'rocks', color:'#AED47E', base:'gin', taste:['fresh'],
+   desc:'ג׳ין עם בזיליקום טרי ולימונדה. עשבוני, מתקתק וחי.',
+   ings:[{k:'basil',qty:'6 עלים'},{k:'gin',ml:60},{k:'syrup',ml:22.5},{k:'lemonade',ml:22.5}],
+   garnish:'עלי בזיליקום', art:['basil'],
+   method:['מועכים בזיליקום בתוך שייקר.','מוסיפים ג׳ין, סירופ סוכר, לימונדה וקרח.','מנערים.','מסננים לכוס רוקס.','מקשטים בעלי בזיליקום.']},
+  {id:'jungle-bird', en:'Jungle Bird', he:'ג׳אנגל בירד', glass:'rocks', color:'#E2775E', crushed:true, base:'rum', taste:['tropical','bitter'],
+   desc:'רום כהה, קמפרי ואננס. טרופי, עם סיומת מרירה.',
+   ings:[{k:'rumD',ml:45},{k:'campari',ml:15},{k:'lime',ml:15},{k:'syrup',ml:15},{k:'pineapple',ml:60}],
+   art:['pineapple'],
+   method:['ממלאים שייקר בקרח.','מוסיפים רום כהה, קמפרי, מיץ ליים, סירופ סוכר ומיץ אננס.','מנערים.','מסננים לכוס רוקס על קרח כתוש.']},
+  {id:'pina-colada', en:'Piña Colada', he:'פיניה קולדה', glass:'hurricane', color:'#F6EBC6', base:'rum', taste:['tropical','creamy'],
+   desc:'רום לבן, קוקוס ואננס, טחונים עם קרח. קרמי, מתוק וקליל.',
+   ings:[{k:'rumL',ml:30},{k:'cocoMilk',ml:30},{k:'pineapple',ml:90}],
+   garnish:'פלח אננס ודובדבן מרסקינו', art:['pineapple','cherry'],
+   method:['טוחנים בבלנדר רום לבן, חלב קוקוס, מיץ אננס וקרח.','ממשיכים עד שהמרקם חלק.','מוזגים לכוס הוריקן.','מקשטים בפלח אננס ובדובדבן מרסקינו.']},
+  {id:'blue-hawaiian', en:'Blue Hawaiian', he:'בלו הוואיאן', glass:'highball', color:'#4DB7DB', base:'rum', taste:['tropical'],
+   desc:'רום, קוקוס, אננס ובלו קורסאו. מתוק, טרופי ובצבע של בריכה.',
+   ings:[{k:'rumL',ml:45},{k:'curacao',ml:30},{k:'cocoCream',ml:45},{k:'pineapple',ml:90},{k:'lime',ml:10}],
+   art:['pineapple','straw'],
+   method:['ממלאים שייקר בקרח.','מוסיפים רום לבן, בלו קורסאו, קרם קוקוס, מיץ אננס ומיץ ליים.','מנערים.','מוזגים לכוס היי-בול.']},
+  {id:'aperol-spritz', en:'Aperol Spritz', he:'אפרול שפריץ', glass:'wine', color:'#F2873A', base:'aperitivo', taste:['bitter','fresh'],
+   desc:'אפרול, פרוסקו וסודה. מבעבע, מריר-מתוק ונמוך באלכוהול.',
+   ings:[{k:'prosecco',ml:90},{k:'aperol',ml:60},{k:'soda',ml:30}],
+   garnish:'פלח תפוז', art:['orange'],
+   method:['ממלאים כוס יין בקרח.','מוסיפים פרוסקו, אפרול וסודה.','מערבבים.','מקשטים בפלח תפוז.']},
+  {id:'mojito', en:'Mojito', he:'מוחיטו', glass:'highball', color:'#E1EFC8', base:'rum', taste:['fresh'],
+   desc:'רום לבן, נענע, ליים וסודה. הקלאסיקה הקובנית, ארוך ורענן.',
+   ings:[{k:'mint',qty:'6 עלים'},{k:'syrup',ml:20},{k:'lime',ml:20},{k:'rumL',ml:45},{k:'soda',ml:60,qty:'להשלמה'}],
+   art:['mint','lime','straw'],
+   method:['שמים בכוס היי-בול עלי נענע, סירופ סוכר ומיץ ליים.','מועכים.','מוסיפים רום לבן.','ממלאים בקרח.','מערבבים.','משלימים בסודה.']},
+  {id:'cosmopolitan', en:'Cosmopolitan', he:'קוסמופוליטן', glass:'martini', color:'#F2A9B8', base:'vodka', taste:['fresh'],
+   desc:'וודקה הדרים, טריפל סק, ליים וחמוציות. חמצמץ ופירותי.',
+   ings:[{k:'vodkaC',ml:45},{k:'tripleSec',ml:30},{k:'lime',ml:15},{k:'cranberry',ml:7.5}],
+   garnish:'קליפת לימון', art:['twistLemon'],
+   method:['מוסיפים לשייקר עם קרח וודקה הדרים, טריפל סק, מיץ ליים ומיץ חמוציות.','מנערים.','מסננים לכוס קוקטייל מצוננת.','מקשטים בקליפת לימון.']},
+  {id:'americano', en:'Americano', he:'אמריקנו', glass:'rocks', color:'#C9343B', base:'aperitivo', taste:['bitter'],
+   desc:'קמפרי, ורמוט מתוק וסודה. מריר, עשבוני ולא כבד.',
+   ings:[{k:'campari',ml:45},{k:'vermouth',ml:45},{k:'soda',ml:15,qty:'מעט'}],
+   garnish:'קליפת תפוז', art:['twistOrange'],
+   method:['ממלאים כוס רוקס בקרח.','מוסיפים קמפרי וורמוט מתוק.','מוסיפים מעט סודה.','מקשטים בקליפת תפוז.']},
+  {id:'negroni', en:'Negroni', he:'נגרוני', glass:'rocks', color:'#B3222E', base:'gin', taste:['bitter'],
+   desc:'ג׳ין, קמפרי וורמוט מתוק בחלקים שווים. מריר, עשיר ומוגש קצר.',
+   ings:[{k:'campari',ml:30},{k:'gin',ml:30},{k:'vermouth',ml:30}],
+   garnish:'קליפת תפוז', art:['twistOrange'],
+   method:['ממלאים כוס רוקס בקרח.','מוסיפים קמפרי, ג׳ין וורמוט מתוק.','מערבבים עד שהמשקה מצונן.','מקשטים בקליפת תפוז.']},
+  {id:'white-russian', en:'White Russian', he:'וייט רשן', glass:'rocks', color:'#6E4630', foam:{c:'#EBDDC6', h:13}, base:'vodka', taste:['creamy'],
+   desc:'וודקה, ליקר קפה ושמנת. קרמי ומתוק, וחזק יותר ממה שהוא נראה.',
+   ings:[{k:'vodka',ml:60},{k:'kahlua',ml:30},{k:'cream',ml:15,qty:'מעט'}],
+   art:[], note:'מכיל שמנת (חלב).',
+   method:['ממלאים כוס רוקס בקרח.','מוסיפים וודקה וקלואה.','מוסיפים מעט שמנת מלמעלה.','מערבבים.']},
+  {id:'margarita', en:'Margarita', he:'מרגריטה', glass:'margarita', color:'#E8EDB4', base:'tequila', taste:['fresh'],
+   desc:'טקילה, טריפל סק וליים, בכוס עם שפת מלח. חמוץ, מלוח וחד.',
+   ings:[{k:'lime',ml:20},{k:'tripleSec',ml:30},{k:'tequila',ml:45}],
+   garnish:'שפת מלח', art:['salt'],
+   method:['מעבירים פלח ליים על שפת כוס מרגריטה וטובלים אותה בצלוחית מלח.','מוסיפים לשייקר עם קרח מיץ ליים, טריפל סק וטקילה.','מנערים.','מסננים לכוס המרגריטה.']},
+  {id:'espresso-martini', en:'Espresso Martini', he:'אספרסו מרטיני', glass:'martini', color:'#3E2418', foam:{c:'#C9A27A', h:5}, base:'vodka', taste:['creamy'],
+   desc:'וודקה, אספרסו וליקר קפה, מנוערים עד קצף. מתוק, מריר ומעורר.',
+   ings:[{k:'vodka',ml:60},{k:'syrup',ml:7.5},{k:'kahlua',ml:15},{k:'espresso',ml:30}],
+   garnish:'3 פולי קפה', art:['beans'], note:'מכיל קפאין.',
+   method:['מוסיפים לשייקר עם קרח וודקה, סירופ סוכר, קלואה ואספרסו.','מנערים.','מסננים במסננת דקה לכוס קוקטייל מצוננת.','מקשטים ב-3 פולי קפה.']},
+  {id:'white-lady', en:'White Lady', he:'וייט ליידי', glass:'martini', color:'#F1EDD6', foam:{c:'#FFFFFF', h:6}, base:'gin', taste:['fresh'],
+   desc:'ג׳ין, טריפל סק, לימון וחלבון ביצה. חמצמץ, משיי וחזק.',
+   ings:[{k:'gin',ml:60},{k:'tripleSec',ml:15},{k:'lemon',ml:15},{k:'eggWhite',ml:30,qty:'1'}],
+   art:[], note:'מכיל חלבון ביצה לא מבושל.',
+   method:['מוסיפים לשייקר עם קרח ג׳ין, טריפל סק, מיץ לימון וחלבון ביצה.','מנערים.','מסננים לכוס קוקטייל מצוננת.']},
+  {id:'bloody-mary', en:'Bloody Mary', he:'בלאדי מרי', glass:'highball', color:'#B8382A', base:'vodka', taste:['savory'],
+   desc:'וודקה, מיץ עגבניות, לימון ותבלינים. מלוח, חריף ומשביע.',
+   ings:[{k:'vodka',ml:45},{k:'tomato',ml:90},{k:'lemon',ml:15},{k:'tabasco',qty:'6 טיפות'},{k:'worcester',qty:'3 טיפות'},{k:'pepper',qty:'קורט'},{k:'salt',qty:'קורט'}],
+   art:['celery','lemon'], note:'חריף. רוטב ווסטרשייר מכיל בדרך כלל אנשובי (דג).',
+   method:['ממלאים כוס היי-בול בקרח.','מוסיפים וודקה, מיץ עגבניות, מיץ לימון, טבסקו, רוטב ווסטרשייר, פלפל שחור ומלח.','מערבבים.']},
+];
+
+const BEER_ML = 330 * 0.05; // pure alcohol in a 330 ml, 5% beer
+DRINKS.forEach(d => {
+  d.eth = d.ings.reduce((s,i) => s + ((i.ml && ING[i.k].abv) ? i.ml * ING[i.k].abv : 0), 0);
+  d.tier = d.eth < 17 ? 1 : d.eth <= 25 ? 2 : 3;
+});
+
+/* ===================== glass art ===================== */
+const GLASSES = {
+  rocks:    {he:'רוקס',        prof:[[116,24],[50,29.5]], outer:[[126,25.5],[50,31]], fill:62, ice:true},
+  highball: {he:'היי-בול',     prof:[[119,17.5],[26,20]], outer:[[128,18.5],[26,21.5]], fill:38, ice:true},
+  hurricane:{he:'הוריקן',      prof:[[98,5],[93,12],[84,16.5],[72,16.5],[60,13],[48,12.5],[36,15.5],[24,20]], stem:true, fill:31},
+  wine:     {he:'כוס יין',      prof:[[84,3],[80,13],[72,21],[60,25],[46,24.5],[32,21]], stem:true, fill:48, ice:true},
+  martini:  {he:'כוס קוקטייל',  prof:[[78,1.5],[28,36]], stem:true, fill:37},
+  coupe:    {he:'קופה',        prof:[[68,3],[65,15],[59,24],[51,30],[42,33],[36,34]], stem:true, fill:43},
+  margarita:{he:'כוס מרגריטה',  prof:[[86,3],[82,9],[76,12],[70,12],[64,15],[56,25],[48,31],[38,34]], stem:true, fill:46},
+};
+const INK = '#17304B';
+let UID = 0;
+const f2 = n => (+n).toFixed(2);
+
+function hwAt(p, y){
+  if (y >= p[0][0]) return p[0][1];
+  for (let i = 0; i < p.length - 1; i++){
+    const [y0,w0] = p[i], [y1,w1] = p[i+1];
+    if (y <= y0 && y >= y1){ const t = (y0 - y) / (y0 - y1); return w0 + t * (w1 - w0); }
+  }
+  return p[p.length-1][1];
+}
+function interiorPath(p){
+  const L = p.map(([y,w]) => `${f2(50-w)},${y}`);
+  const R = p.slice().reverse().map(([y,w]) => `${f2(50+w)},${y}`);
+  return 'M' + L.join(' L') + ' L' + R.join(' L') + ' Z';
+}
+function outlinePath(g){
+  const pts = g.outer || g.prof.map(([y,w]) => [y, w + 1.2]);
+  const left = pts.slice().reverse().map(([y,w]) => `${f2(50-w)},${y}`);
+  const right = pts.map(([y,w]) => `${f2(50+w)},${y}`);
+  return 'M' + left.join(' L') + ' L' + right.join(' L');
+}
+/* volume-correct layer heights: slice volume ∝ radius² */
+function volTable(p, yb, fy, N = 260){
+  const ys = [yb], cv = [0]; let acc = 0; const dy = (yb - fy) / N;
+  for (let i = 1; i <= N; i++){ const y = yb - i * dy; const w = hwAt(p, y + dy / 2); acc += w * w * dy; ys.push(y); cv.push(acc); }
+  return {ys, cv, total:acc};
+}
+function yForFrac(t, f){
+  const target = f * t.total;
+  for (let i = 1; i < t.cv.length; i++){
+    if (t.cv[i] >= target){ const a = t.cv[i-1], b = t.cv[i]; const k = (target - a) / ((b - a) || 1); return t.ys[i-1] + (t.ys[i] - t.ys[i-1]) * k; }
+  }
+  return t.ys[t.ys.length-1];
+}
+const rect = (y1, y2, c, extra = '') => `<rect x="0" y="${f2(y1)}" width="100" height="${f2(y2 - y1)}" fill="${c}" ${extra}/>`;
+const cube = (x, y, s, r) => `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="2.6" fill="#fff" fill-opacity=".36" stroke="#fff" stroke-opacity=".9" stroke-width="1.1" transform="rotate(${r} ${x+s/2} ${y+s/2})"/>`;
+
+function iceArt(g, d){
+  const fy = g.fill;
+  if (d.crushed){
+    const pts = [[30,0],[40,-1],[51,1],[61,-1],[70,1],[34,9],[46,8],[57,10],[67,9],[39,18],[52,17],[62,19],[44,27],[56,28]];
+    return pts.map(([x,y],i) => cube(x, fy + y, 7, (i * 37) % 90).replace('rx="2.6"', 'rx="1"')).join('');
+  }
+  if (g === GLASSES.rocks) return cube(31, fy + 4, 16, -12) + cube(51, fy + 2, 16, 11) + cube(41, fy + 19, 15, 26);
+  if (g === GLASSES.highball) return cube(39, fy + 2, 13, -8) + cube(47, fy + 17, 13, 14) + cube(38, fy + 33, 13, 30) + cube(47, fy + 49, 13, -10);
+  if (g === GLASSES.wine) return cube(35, fy + 3, 13, -14) + cube(51, fy + 5, 13, 18);
+  return '';
+}
+
+const wheel = (x, y, r, fill, rind, pulp) => {
+  let s = `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${rind}" stroke-width="1.8"/><circle cx="${x}" cy="${y}" r="${r-2.6}" fill="${pulp}"/>`;
+  for (let i = 0; i < 6; i++){ const a = i * Math.PI / 3; s += `<line x1="${x}" y1="${y}" x2="${f2(x + Math.cos(a)*(r-2.6))}" y2="${f2(y + Math.sin(a)*(r-2.6))}" stroke="${fill}" stroke-width="1.1"/>`; }
+  return s;
+};
+const leaf = (cx, cy, rx, ry, rot, c) => `<g transform="rotate(${rot} ${cx} ${cy})"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${c}"/><line x1="${cx}" y1="${cy-ry+1.5}" x2="${cx}" y2="${cy+ry-1}" stroke="#fff" stroke-opacity=".45" stroke-width=".9"/></g>`;
+const rim = g => { const p = g.prof; return {y:p[p.length-1][0], w:p[p.length-1][1]}; };
+
+const GARN = {
+  lime:      g => { const r = rim(g); return wheel(50 + r.w - 4, r.y - 2, 9, '#CFE69A', '#6E9F35', '#E6F3C4'); },
+  orange:    g => { const r = rim(g); return wheel(50 + r.w - 4, r.y - 2, 9.5, '#F8B24C', '#E07B12', '#FCD38B'); },
+  lemon:     g => { const r = rim(g); return wheel(50 + r.w - 4, r.y - 2, 9, '#F6DE5C', '#C9A818', '#FBEFA6'); },
+  cucumber:  g => { const r = rim(g), x = 50 + r.w - 4, y = r.y - 2;
+                    return `<circle cx="${x}" cy="${y}" r="8.5" fill="#E8F3DA" stroke="#4F8E3A" stroke-width="2.4"/><ellipse cx="${x-2.5}" cy="${y-1}" rx="1.2" ry="2" fill="#B6D396"/><ellipse cx="${x+2.5}" cy="${y-1}" rx="1.2" ry="2" fill="#B6D396"/><ellipse cx="${x}" cy="${y+2.6}" rx="2" ry="1.2" fill="#B6D396"/>`; },
+  pineapple: g => { const r = rim(g), x = 50 + r.w - 5, y = r.y + 1;
+                    return `<path d="M${x+2},${y-12} q-6,-7 -5,-14 q4,5 5,13 q1,-8 6,-11 q0,7 -6,12" fill="#5E9E45"/><path d="M${x-10},${y+3} L${x+9},${y+3} L${x+2},${y-12} Z" fill="#F6D25A" stroke="#C99A1E" stroke-width="1.4" stroke-linejoin="round"/><path d="M${x-10},${y+3} L${x+9},${y+3}" stroke="#A8761A" stroke-width="2.6" stroke-linecap="round"/>`; },
+  cherry:    g => { const r = rim(g), x = 50 + r.w - 17, y = r.y - 4;
+                    return `<path d="M${x},${y-4} q2,-9 9,-12" stroke="#5B3A1E" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="4.8" fill="#D3263B"/><circle cx="${x-1.6}" cy="${y-1.7}" r="1.3" fill="#fff" fill-opacity=".75"/>`; },
+  mint:      g => { const r = rim(g);
+                    return leaf(44, r.y - 6, 3.6, 6.5, -32, '#5BAA52') + leaf(51, r.y - 10, 3.8, 7, 6, '#4E9A4B') + leaf(57, r.y - 5, 3.4, 6, 38, '#62B058'); },
+  basil:     g => { const r = rim(g);
+                    return leaf(45, r.y - 7, 5.2, 9, -26, '#3E8C3A') + leaf(55, r.y - 8, 5.4, 9.5, 22, '#4A9A45'); },
+  beans:     g => { const y = g.fill + 1.6;
+                    return [44,50,56].map((x,i) => `<g transform="rotate(${[-20,8,30][i]} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="3.1" ry="2.2" fill="#4A2A1A"/><line x1="${x-2.2}" y1="${y}" x2="${x+2.2}" y2="${y}" stroke="#A47B57" stroke-width=".7"/></g>`).join(''); },
+  salt:      g => { const r = rim(g);
+                    return `<path d="M${f2(50-r.w-1)},${r.y} L${f2(50+r.w+1)},${r.y}" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/><path d="M${f2(50-r.w)},${r.y} L${f2(50+r.w)},${r.y}" stroke="#B7C4C8" stroke-width="4.6" stroke-dasharray=".8 2.4" stroke-linecap="round"/>`; },
+  twistLemon:g => twist(g, '#EFCB2E'),
+  twistOrange:g => twist(g, '#EE8A22'),
+};
+function twist(g, c){
+  const r = rim(g), x = 50 + r.w - 7, y = r.y - 1;
+  return `<path d="M${x-7},${y+7} c1,-9 10,-10 9,-3 s-8,5 -5,-6 s10,-8 10,-2" fill="none" stroke="${c}" stroke-width="2.8" stroke-linecap="round"/>`;
+}
+function celery(g){
+  const r = rim(g), x1 = 50 - 3, y1 = g.fill + 62, x2 = 50 - r.w + 3, y2 = r.y - 16;
+  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#8DBF4E" stroke-width="6" stroke-linecap="round"/><line x1="${x1+1.5}" y1="${y1}" x2="${x2+1.5}" y2="${y2}" stroke="#B9DB86" stroke-width="1.4"/>` +
+    leaf(x2 - 3, y2 - 5, 3.2, 6, -35, '#5E9E45') + leaf(x2 + 3, y2 - 6, 3.2, 6.5, 20, '#6BAF4E');
+}
+function straw(g){
+  const r = rim(g), x1 = 50 - 5, y1 = g.fill + 60, x2 = 50 - r.w - 4, y2 = r.y - 22;
+  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#E0505A" stroke-width="3.8" stroke-linecap="round"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-width="3.8" stroke-dasharray="3 4"/>`;
+}
+
+function glassSVG(d, {layers = false, animate = true, blend = false, blendDelay = null} = {}){
+  const g = GLASSES[d.glass], p = g.prof, id = 'clip' + (++UID);
+  const yb = p[0][0], fy = g.fill, r = rim(g);
+  const inner = interiorPath(p);
+  let s = `<svg viewBox="0 -8 100 140" aria-hidden="true" focusable="false" class="${animate && !layers ? 'anim' : ''}">`;
+  s += `<defs><clipPath id="${id}"><path d="${inner}"/></clipPath></defs>`;
+  if (d.art.includes('straw')) s += straw(g);
+  if (d.art.includes('celery')) s += celery(g);
+  s += `<path d="${inner}" fill="#fff" fill-opacity=".55"/>`;
+  s += `<g clip-path="url(#${id})">`;
+  let garnDelay = 0;
+  if (layers){
+    const parts = d.ings.filter(i => i.ml);
+    const total = parts.reduce((a,i) => a + i.ml, 0);
+    const t = volTable(p, yb, fy);
+    let cum = 0, yPrev = yb;
+    parts.forEach((i, n) => {
+      cum += i.ml;
+      const yTop = yForFrac(t, cum / total);
+      const delay = animate ? n * 300 : 0;
+      s += rect(yTop, yPrev + 0.4, ING[i.k].c, `class="${animate ? 'layer' : ''}" style="--d:${delay}ms"`);
+      if (n < parts.length - 1) s += `<rect x="0" y="${f2(yTop - .3)}" width="100" height=".6" fill="#fff" fill-opacity=".7" class="${animate ? 'layer' : ''}" style="--d:${delay}ms"/>`;
+      yPrev = yTop;
+    });
+    garnDelay = animate ? parts.length * 300 : 0;
+    if (blend){
+      const md = blendDelay !== null ? blendDelay : garnDelay + 350;
+      s += `<g class="mixed" style="--md:${md}ms">` + rect(fy, yb + 1, d.color);
+      if (d.foam) s += rect(fy, fy + d.foam.h, d.foam.c);
+      s += rect(fy, fy + 1.6, '#fff', 'fill-opacity=".4"');
+      if (g.ice) s += iceArt(g, d);
+      s += `</g>`;
+    }
+  } else {
+    s += `<g class="liq">` + rect(fy, yb + 1, d.color);
+    if (d.foam) s += rect(fy, fy + d.foam.h, d.foam.c);
+    s += rect(fy, fy + 1.6, '#fff', 'fill-opacity=".4"') + `</g>`;
+    if (g.ice) s += iceArt(g, d);
+  }
+  const gw = hwAt(p, yb - 8);
+  s += `<path d="M${f2(50 - r.w + 5)},${r.y + 5} L${f2(50 - gw + 4)},${yb - 8}" stroke="#fff" stroke-opacity=".75" stroke-width="2.4" stroke-linecap="round"/>`;
+  s += `</g>`;
+  s += `<path d="${outlinePath(g)}" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  if (g.outer) s += `<path d="M${f2(50 - p[0][1] - .8)},${yb + 1.2} L${f2(50 + p[0][1] + .8)},${yb + 1.2}" stroke="${INK}" stroke-opacity=".35" stroke-width="1.4"/>`;
+  if (g.stem) s += `<rect x="48.7" y="${yb}" width="2.6" height="${124 - yb}" fill="${INK}"/><rect x="33" y="122.6" width="34" height="3.6" rx="1.8" fill="${INK}"/>`;
+  const art = d.art.filter(a => a !== 'straw' && a !== 'celery').map(a => GARN[a](g)).join('');
+  if (art) s += layers ? `<g class="${animate ? 'layers-garn' : ''}" style="--gd:${garnDelay}ms">${art}</g>` : `<g class="garn">${art}</g>`;
+  return s + `</svg>`;
+}
+
+/* ===================== grid & filters ===================== */
+const $ = s => document.querySelector(s);
+const grid = $('#grid');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const state = {taste:'all', base:'all', tier:'all'};
+const GROUPS = {
+  taste:[['all','הכל'], ...Object.entries(TASTE)],
+  base:[['all','הכל'], ...Object.entries(BASE)],
+  tier:[['all','הכל'], ...Object.entries(TIER)],
+};
+
+$('#total').textContent = DRINKS.length;
+
+const strBars = t => `<span class="str" role="img" aria-label="חוזק ${TIER[t]}">${[1,2,3].map(n => `<i class="${n <= t ? 'on' : ''}"></i>`).join('')}</span>`;
+
+grid.innerHTML = DRINKS.map((d, i) => `
+  <li data-id="${d.id}">
+    <button class="drink" type="button" data-id="${d.id}" style="--d:${i * 55}ms" aria-label="${d.en}, ${d.he}">
+      <span class="glass-wrap">${glassSVG(d)}</span>
+      <span class="shelf"></span>
+      <span class="d-en" lang="en" dir="ltr">${d.en}</span>
+      <span class="d-he">${d.he}</span>
+      <span class="d-meta"><span>${TASTE[d.taste[0]]}</span>${strBars(d.tier)}</span>
+    </button>
+  </li>`).join('');
+
+document.querySelectorAll('.chips').forEach(box => {
+  const group = box.dataset.group;
+  box.innerHTML = GROUPS[group].map(([v,l]) => `<button class="chip" type="button" data-v="${v}" aria-pressed="${v === 'all'}">${l}</button>`).join('');
+  box.addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    state[group] = b.dataset.v;
+    box.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+    applyFilters();
+  });
+});
+
+const matches = d => (state.taste === 'all' || d.taste.includes(state.taste))
+                  && (state.base === 'all' || d.base === state.base)
+                  && (state.tier === 'all' || String(d.tier) === state.tier);
+const visibleDrinks = () => DRINKS.filter(matches);
+
+function applyFilters(){
+  const vis = visibleDrinks();
+  grid.querySelectorAll('li').forEach(li => { li.hidden = !vis.some(d => d.id === li.dataset.id); });
+  const n = vis.length, all = DRINKS.length;
+  const countEl = $('#count');
+  if (n === all) countEl.textContent = `${all} קוקטיילים`;
+  else if (n === 0) countEl.textContent = '';
+  else {
+    countEl.innerHTML = `${n === 1 ? 'קוקטייל אחד' : n + ' קוקטיילים'} מתוך ${all}. <button type="button" id="resetLink">ניקוי סינון</button>`;
+    $('#resetLink').onclick = resetFilters;
+  }
+  $('#empty').hidden = n !== 0;
+  $('#luckyBtn').disabled = n === 0;
+}
+function resetFilters(){
+  Object.keys(state).forEach(k => state[k] = 'all');
+  document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.v === 'all'));
+  applyFilters();
+}
+$('#emptyReset').onclick = resetFilters;
+applyFilters();
+
+grid.addEventListener('click', e => { const b = e.target.closest('.drink'); if (b) openDrink(b.dataset.id); });
+
+/* ===================== drink sheet ===================== */
+const sheet = $('#sheet');
+let current = null, pushed = false;
+
+function fmtMl(n){ return (Number.isInteger(n) ? n : n.toFixed(1)) + ' מ״ל'; }
+
+function renderDrink(d){
+  current = d;
+  const g = GLASSES[d.glass];
+  sheet.style.setProperty('--tint', `color-mix(in srgb, ${d.color} 30%, #F6F9F8)`);
+  renderHero(d, 'pour');
+  const beer = d.eth / BEER_ML;
+  const ings = d.ings.map(i => {
+    const ing = ING[i.k];
+    const amt = i.qty !== undefined ? i.qty : fmtMl(i.ml);
+    return `<li><span class="sw${ing.leaf ? ' leaf' : ''}" style="--sw:${ing.c}"></span><span>${ing.he}</span><span class="amt">${amt}</span></li>`;
+  }).join('');
+  $('#sBody').innerHTML = `
+    <h2 class="s-name" id="sName" lang="en" dir="ltr">${d.en}</h2>
+    <p class="s-he">${d.he}</p>
+    <p class="s-desc">${d.desc}</p>
+    <dl class="facts">
+      <div><dt>טעם</dt><dd>${d.taste.map(t => TASTE[t]).join(', ')}</dd></div>
+      <div><dt>חוזק</dt><dd>${TIER[d.tier]}</dd></div>
+      <div><dt>כוס</dt><dd>${g.he}</dd></div>
+    </dl>
+    <div class="meter" role="img" aria-label="כמות אלכוהול"><span style="--w:${Math.min(100, d.eth / 32 * 100).toFixed(0)}%"></span></div>
+    <p class="meter-note">בערך ${Math.round(d.eth)} מ״ל אלכוהול טהור, כמו ${beer.toFixed(1)} בקבוקי בירה.</p>
+    <h3>מה יש בכוס</h3>
+    <ul class="ings">${ings}</ul>
+    ${d.garnish ? `<p class="garnish">קישוט: ${d.garnish}</p>` : ''}
+    ${d.note ? `<p class="note">${d.note}</p>` : ''}
+    <details class="method"><summary>איך מכינים</summary><ol>${d.method.map(m => `<li>${m}</li>`).join('')}</ol></details>`;
+  sheet.scrollTop = 0;
+}
+
+function renderHero(d, mode){
+  const opts = mode === 'pour'   ? {layers:true, animate:!reduced, blend:true}
+             : mode === 'layers' ? {layers:true, animate:!reduced}
+             :                     {layers:true, animate:false, blend:true, blendDelay:0};
+  const ready = mode !== 'layers';
+  $('#sHero').innerHTML = `
+    <div class="seg" role="group" aria-label="תצוגת הכוס">
+      <button type="button" data-mode="ready" aria-pressed="${ready}">המשקה</button>
+      <button type="button" data-mode="layers" aria-pressed="${!ready}">ההרכב</button>
+    </div>
+    <span class="glass-wrap">${glassSVG(d, opts)}</span><span class="shelf"></span>`;
+  $('#sHero').querySelectorAll('.seg button').forEach(b => b.onclick = () => {
+    const m = b.dataset.mode;
+    if ((m === 'ready') === ready) return;
+    renderHero(d, m === 'ready' ? 'mix' : 'layers');
+  });
+}
+
+function openDrink(id, {fromHash = false} = {}){
+  const d = DRINKS.find(x => x.id === id); if (!d) return;
+  renderDrink(d);
+  if (!sheet.open){
+    if (fromHash) pushed = false;
+    else { history.pushState({drink:id}, '', '#' + id); pushed = true; }
+    sheet.showModal();
+  } else {
+    history.replaceState(history.state, '', '#' + id);
+  }
+}
+
+function navList(){ const v = visibleDrinks(); return v.some(d => d === current) ? v : DRINKS; }
+function step(dir){
+  const list = navList(); const i = list.indexOf(current);
+  openDrink(list[(i + dir + list.length) % list.length].id);
+}
+$('#nextBtn').onclick = () => step(1);
+$('#prevBtn').onclick = () => step(-1);
+
+sheet.addEventListener('close', () => {
+  if (pushed){ pushed = false; history.back(); }
+  else if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+});
+window.addEventListener('popstate', () => {
+  const id = location.hash.slice(1);
+  if (sheet.open && !DRINKS.some(d => d.id === id)){ pushed = false; sheet.close(); }
+});
+sheet.addEventListener('keydown', e => {
+  if (e.target.closest('summary')) return;
+  if (e.key === 'ArrowLeft') step(1);     // RTL: left = next
+  if (e.key === 'ArrowRight') step(-1);
+});
+let tx = 0, ty = 0;
+sheet.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive:true});
+sheet.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+  if (Math.abs(dx) > 60 && Math.abs(dy) < 45) step(dx > 0 ? 1 : -1);   // RTL: swipe right = next
+}, {passive:true});
+
+document.querySelectorAll('dialog').forEach(dlg => {
+  dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
+});
+
+/* ===================== surprise ===================== */
+$('#luckyBtn').addEventListener('click', () => {
+  const list = visibleDrinks(); if (!list.length) return;
+  const pick = list[Math.floor(Math.random() * list.length)];
+  if (reduced || list.length < 2){ openDrink(pick.id); return; }
+  const btn = $('#luckyBtn'); btn.disabled = true;
+  const btns = list.map(d => grid.querySelector(`.drink[data-id="${d.id}"]`));
+  let idx = Math.floor(Math.random() * btns.length), n = 0;
+  const steps = 13;
+  const tick = () => {
+    btns.forEach(b => b.classList.remove('flash'));
+    if (n >= steps){
+      const b = grid.querySelector(`.drink[data-id="${pick.id}"]`);
+      b.classList.add('flash');
+      setTimeout(() => { b.classList.remove('flash'); btn.disabled = false; openDrink(pick.id); }, 420);
+      return;
+    }
+    idx = (idx + 1 + Math.floor(Math.random() * (btns.length - 1))) % btns.length;
+    btns[idx].classList.add('flash'); n++;
+    setTimeout(tick, 55 + n * n * 2.4);
+  };
+  tick();
+});
+
+/* ===================== help me choose ===================== */
+const quiz = $('#quiz'), qBody = $('#qBody');
+const Q_TASTE = [
+  ['fresh','רענן וחמצמץ','ליים, לימון, נענע, בזיליקום'],
+  ['tropical','טרופי ופירותי','אננס, קוקוס'],
+  ['bitter','מריר','קמפרי, אפרול'],
+  ['creamy','קפה או קרם','ליקר קפה, אספרסו, שמנת'],
+  ['savory','מלוח וחריף','עגבניות, טבסקו, פלפל'],
+];
+const Q_TIER = [
+  [1,'קליל','עד בירה אחת'],
+  [2,'באמצע','בין בירה לבירה וחצי'],
+  [3,'חזק','יותר מבירה וחצי'],
+];
+const TIER_TARGET = {1:14, 2:21, 3:28};
+let qState = {};
+
+function rank(taste, tier){
+  return DRINKS.map(d => {
+    const ti = d.taste.indexOf(taste), diff = Math.abs(d.tier - tier);
+    const s = (ti === 0 ? 3 : ti > 0 ? 2 : 0) + (diff === 0 ? 2 : diff === 1 ? .5 : 0);
+    return {d, s, exact: ti >= 0 && diff === 0};
+  }).sort((a,b) => b.s - a.s || Math.abs(a.d.eth - TIER_TARGET[tier]) - Math.abs(b.d.eth - TIER_TARGET[tier]));
+}
+
+function renderQuiz(){
+  if (qState.step === 0){
+    qBody.innerHTML = `<p class="q-step">שאלה 1 מתוך 2</p><h2 class="q-title">מה בא לכם?</h2>` +
+      Q_TASTE.map(([v,t,s]) => `<button class="opt" type="button" data-v="${v}"><b>${t}</b><span>${s}</span></button>`).join('');
+    qBody.querySelectorAll('.opt').forEach(b => b.onclick = () => { qState.taste = b.dataset.v; qState.step = 1; renderQuiz(); });
+  } else if (qState.step === 1){
+    qBody.innerHTML = `<p class="q-step">שאלה 2 מתוך 2</p><h2 class="q-title">כמה חזק?</h2>` +
+      Q_TIER.map(([v,t,s]) => `<button class="opt" type="button" data-v="${v}"><b>${t}</b><span>${s}</span></button>`).join('') +
+      `<div class="q-row"><button class="btn" type="button" id="qBack">חזרה</button></div>`;
+    qBody.querySelectorAll('.opt').forEach(b => b.onclick = () => { qState.tier = +b.dataset.v; qState.step = 2; renderQuiz(); });
+    $('#qBack').onclick = () => { qState.step = 0; renderQuiz(); };
+  } else {
+    const r = rank(qState.taste, qState.tier), top = r[0], alts = r.slice(1, 3);
+    qBody.innerHTML = `<h2 class="q-title">כדאי לנסות</h2>
+      <div class="q-result"><span class="glass-wrap">${glassSVG(top.d, {animate:!reduced})}</span>
+        <div><h3 lang="en" dir="ltr" style="text-align:right">${top.d.en}</h3><p>${top.d.desc}</p></div></div>
+      ${top.exact ? '' : '<p class="q-note">אין קוקטייל שמתאים בדיוק לשתי התשובות. זה הקרוב ביותר.</p>'}
+      <div class="q-row" style="margin-bottom:22px"><button class="btn primary" type="button" data-open="${top.d.id}">לפרטים</button></div>
+      <p class="q-step">גם יתאימו</p>
+      <div class="q-alts">${alts.map(a => `<button class="q-alt" type="button" data-open="${a.d.id}"><span class="glass-wrap">${glassSVG(a.d, {animate:false})}</span><b lang="en" dir="ltr">${a.d.en}</b></button>`).join('')}</div>
+      <div class="q-row"><button class="btn" type="button" id="qAgain">להתחיל מחדש</button></div>`;
+    qBody.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { const id = b.dataset.open; quiz.close(); openDrink(id); });
+    $('#qAgain').onclick = () => { qState = {step:0}; renderQuiz(); };
+  }
+  quiz.scrollTop = 0;
+}
+$('#helpBtn').addEventListener('click', () => { qState = {step:0}; renderQuiz(); quiz.showModal(); });
+
+/* deep link: #mojito opens that drink */
+const startId = location.hash.slice(1);
+if (DRINKS.some(d => d.id === startId)) openDrink(startId, {fromHash:true});
+</script>
+</body>
+</html>
