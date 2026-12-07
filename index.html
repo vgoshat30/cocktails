@@ -105,7 +105,7 @@ dialog.sheet[open]{animation:up .38s cubic-bezier(.2,.8,.2,1)}
 .seg{position:absolute;top:14px;right:14px;z-index:2;display:flex;padding:3px;border-radius:999px;background:rgba(246,249,248,.85)}
 .seg button{appearance:none;border:0;background:none;font:600 15px/1 var(--body);padding:0 14px;min-height:38px;border-radius:999px;cursor:pointer;color:var(--ink)}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--frost)}
-.s-body{padding:22px 22px 8px}
+.s-body{padding:22px 22px calc(28px + env(safe-area-inset-bottom))}
 .s-name{font-family:var(--display);font-weight:700;font-size:clamp(56px,15vw,80px);line-height:.85;margin:0;text-align:right}
 .s-he{color:var(--slate);margin:4px 0 12px;font-size:18px}
 .s-desc{font-size:19px;line-height:1.5;max-width:40ch;margin:0 0 20px}
@@ -129,8 +129,6 @@ dialog.sheet[open]{animation:up .38s cubic-bezier(.2,.8,.2,1)}
 .method summary{cursor:pointer;font-weight:700;padding:14px 0;list-style-position:inside}
 .method ol{margin:0 0 12px;padding-inline-start:1.4em}
 .method li{margin-bottom:6px}
-.s-nav{position:sticky;bottom:0;display:flex;justify-content:space-between;gap:10px;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(rgba(246,249,248,0),var(--frost) 35%)}
-.s-nav .btn{min-height:46px;padding:0 18px;background:var(--frost)}
 
 /* quiz */
 .q-body{padding:30px 22px calc(26px + env(safe-area-inset-bottom))}
@@ -188,10 +186,6 @@ dialog.sheet[open]{animation:up .38s cubic-bezier(.2,.8,.2,1)}
   <button class="close" type="button" data-close aria-label="סגירה">×</button>
   <div class="s-hero" id="sHero"></div>
   <div class="s-body" id="sBody"></div>
-  <nav class="s-nav">
-    <button class="btn" type="button" id="prevBtn">הקודם</button>
-    <button class="btn" type="button" id="nextBtn">הבא</button>
-  </nav>
 </dialog>
 
 <dialog class="sheet" id="quiz" aria-label="עזרה בבחירה">
@@ -232,7 +226,6 @@ const ING = {
   basil:{he:'בזיליקום', c:'#3F8A3C', leaf:true},
   tomato:{he:'מיץ עגבניות', c:'#C8402E'},
   tabasco:{he:'טבסקו', c:'#B3261E'},
-  worcester:{he:'רוטב ווסטרשייר', c:'#4A3020'},
   pepper:{he:'פלפל שחור', c:'#3A3A3A'},
   salt:{he:'מלח', c:'#FFFFFF'},
 };
@@ -314,9 +307,9 @@ const DRINKS = [
    method:['מוסיפים לשייקר עם קרח ג׳ין, טריפל סק, מיץ לימון וחלבון ביצה.','מנערים.','מסננים לכוס קוקטייל מצוננת.']},
   {id:'bloody-mary', en:'Bloody Mary', he:'בלאדי מרי', glass:'highball', color:'#B8382A', base:'vodka', taste:['savory'],
    desc:'וודקה, מיץ עגבניות, לימון ותבלינים. מלוח, חריף ומשביע.',
-   ings:[{k:'vodka',ml:45},{k:'tomato',ml:90},{k:'lemon',ml:15},{k:'tabasco',qty:'6 טיפות'},{k:'worcester',qty:'3 טיפות'},{k:'pepper',qty:'קורט'},{k:'salt',qty:'קורט'}],
-   art:['celery','lemon'], note:'חריף. רוטב ווסטרשייר מכיל בדרך כלל אנשובי (דג).',
-   method:['ממלאים כוס היי-בול בקרח.','מוסיפים וודקה, מיץ עגבניות, מיץ לימון, טבסקו, רוטב ווסטרשייר, פלפל שחור ומלח.','מערבבים.']},
+   ings:[{k:'vodka',ml:45},{k:'tomato',ml:90},{k:'lemon',ml:15},{k:'tabasco',qty:'6 טיפות'},{k:'pepper',qty:'קורט'},{k:'salt',qty:'קורט'}],
+   art:['celery','lemon'], note:'חריף (טבסקו).',
+   method:['ממלאים כוס היי-בול בקרח.','מוסיפים וודקה, מיץ עגבניות, מיץ לימון, טבסקו, פלפל שחור ומלח.','מערבבים.']},
 ];
 
 const BEER_ML = 330 * 0.05; // pure alcohol in a 330 ml, 5% beer
@@ -611,13 +604,6 @@ function openDrink(id, {fromHash = false} = {}){
   }
 }
 
-function navList(){ const v = visibleDrinks(); return v.some(d => d === current) ? v : DRINKS; }
-function step(dir){
-  const list = navList(); const i = list.indexOf(current);
-  openDrink(list[(i + dir + list.length) % list.length].id);
-}
-$('#nextBtn').onclick = () => step(1);
-$('#prevBtn').onclick = () => step(-1);
 
 sheet.addEventListener('close', () => {
   if (pushed){ pushed = false; history.back(); }
@@ -627,17 +613,6 @@ window.addEventListener('popstate', () => {
   const id = location.hash.slice(1);
   if (sheet.open && !DRINKS.some(d => d.id === id)){ pushed = false; sheet.close(); }
 });
-sheet.addEventListener('keydown', e => {
-  if (e.target.closest('summary')) return;
-  if (e.key === 'ArrowLeft') step(1);     // RTL: left = next
-  if (e.key === 'ArrowRight') step(-1);
-});
-let tx = 0, ty = 0;
-sheet.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive:true});
-sheet.addEventListener('touchend', e => {
-  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
-  if (Math.abs(dx) > 60 && Math.abs(dy) < 45) step(dx > 0 ? 1 : -1);   // RTL: swipe right = next
-}, {passive:true});
 
 document.querySelectorAll('dialog').forEach(dlg => {
   dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
