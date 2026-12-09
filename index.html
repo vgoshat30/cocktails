@@ -158,7 +158,7 @@ dialog.sheet[open]{animation:up .38s cubic-bezier(.2,.8,.2,1)}
 
 <header class="top">
   <h1>מה שותים הערב?</h1>
-  <p class="lede"><span id="total">13</span> קוקטיילים שאפשר להזמין מהבר. לוחצים על כוס כדי לראות מה יש בה.</p>
+  <p class="lede"><span id="total">18</span> קוקטיילים שאפשר להזמין מהבר. לוחצים על כוס כדי לראות מה יש בה.</p>
   <div class="actions">
     <button class="btn primary" id="helpBtn" type="button">עזרו לי לבחור</button>
     <button class="btn" id="luckyBtn" type="button">הפתיעו אותי</button>
@@ -204,6 +204,7 @@ const ING = {
   tequila:{he:'טקילה', c:'#F0E3AE', abv:.40},
   tripleSec:{he:'טריפל סק', c:'#F1EBD3', abv:.30},
   curacao:{he:'בלו קורסאו', c:'#1F93D1', abv:.22},
+  midori:{he:'מידורי (ליקר מלון)', c:'#7CC242', abv:.20},
   campari:{he:'קמפרי', c:'#C61F31', abv:.25},
   aperol:{he:'אפרול', c:'#EE6A24', abv:.11},
   prosecco:{he:'פרוסקו', c:'#F1E4A6', abv:.11},
@@ -230,8 +231,8 @@ const ING = {
   salt:{he:'מלח', c:'#FFFFFF'},
 };
 
-const TASTE = {fresh:'רענן וחמצמץ', tropical:'טרופי', bitter:'מריר', creamy:'קפה וקרם', savory:'מלוח וחריף'};
-const BASE  = {gin:'ג׳ין', rum:'רום', vodka:'וודקה', tequila:'טקילה', aperitivo:'אפריטיף איטלקי'};
+const TASTE = {fresh:'רענן וחמצמץ', tropical:'פירותי וטרופי', bitter:'מריר', creamy:'קפה וקרם', savory:'מלוח וחריף'};
+const BASE  = {gin:'ג׳ין', rum:'רום', vodka:'וודקה', tequila:'טקילה', aperitivo:'אפריטיף איטלקי', liqueur:'ליקר'};
 const TIER  = {1:'קליל', 2:'בינוני', 3:'חזק'};
 
 const DRINKS = [
@@ -310,6 +311,21 @@ const DRINKS = [
    ings:[{k:'vodka',ml:45},{k:'tomato',ml:90},{k:'lemon',ml:15},{k:'tabasco',qty:'6 טיפות'},{k:'pepper',qty:'קורט'},{k:'salt',qty:'קורט'}],
    art:['celery','lemon'], note:'חריף (טבסקו).',
    method:['ממלאים כוס היי-בול בקרח.','מוסיפים וודקה, מיץ עגבניות, מיץ לימון, טבסקו, פלפל שחור ומלח.','מערבבים.']},
+  {id:'melon-ball', en:'Melon Ball', he:'מלון בול', glass:'shot', color:'#B5DB7A', base:'vodka', taste:['tropical'],
+   desc:'שוט של וודקה, ליקר מלון ומיץ אננס. מתוק, ירוק ופירותי.',
+   ings:[{k:'vodka',ml:15},{k:'midori',ml:15},{k:'pineapple',ml:15}],
+   art:[],
+   method:['מוסיפים לשייקר מלא בקרח וודקה, מידורי ומיץ אננס.','מנערים.','מסננים לכוס שוט.']},
+  {id:'storm', en:'Storm From X-Men', he:'סטורם מאקס-מן', glass:'hurricane', color:'#5CC6CF', base:'vodka', taste:['tropical'],
+   desc:'וודקה, בלו קורסאו, ליקר מלון וטריפל סק, עם לימונדה מלמעלה. מתוק, פירותי ובצבע טורקיז.',
+   ings:[{k:'vodka',ml:15},{k:'curacao',ml:15},{k:'midori',ml:15},{k:'tripleSec',ml:15},{k:'lemonade',ml:90,qty:'להשלמה'}],
+   art:['lemon','straw'],
+   method:['מוסיפים לשייקר עם קרח וודקה, בלו קורסאו, מידורי וטריפל סק.','מנערים.','מסננים לכוס הוריקן מצוננת.','משלימים בלימונדה.']},
+  {id:'japanese-slipper', en:'Japanese Slipper', he:'ג׳פניז סליפר', glass:'coupe', color:'#BCD96E', base:'liqueur', taste:['fresh','tropical'],
+   desc:'ליקר מלון, טריפל סק ולימון בחלקים שווים. חמוץ-מתוק ובצבע ירוק בהיר.',
+   ings:[{k:'midori',ml:30},{k:'tripleSec',ml:30},{k:'lemon',ml:30}],
+   garnish:'דובדבן', art:['cherry'],
+   method:['מוסיפים לשייקר עם קרח מידורי, טריפל סק ומיץ לימון.','מנערים.','מסננים פעמיים לכוס קופה מצוננת.','מקשטים בדובדבן.']},
 ];
 
 const BEER_ML = 330 * 0.05; // pure alcohol in a 330 ml, 5% beer
@@ -326,6 +342,7 @@ const GLASSES = {
   wine:     {he:'כוס יין',      prof:[[84,3],[80,13],[72,21],[60,25],[46,24.5],[32,21]], stem:true, fill:48, ice:true},
   martini:  {he:'כוס קוקטייל',  prof:[[78,1.5],[28,36]], stem:true, fill:37},
   coupe:    {he:'קופה',        prof:[[68,3],[65,15],[59,24],[51,30],[42,33],[36,34]], stem:true, fill:43},
+  shot:     {he:'כוס שוט',      prof:[[118,12.5],[86,15.5]], outer:[[126,14],[86,17]], fill:93},
   margarita:{he:'כוס מרגריטה',  prof:[[86,3],[82,9],[76,12],[70,12],[64,15],[56,25],[48,31],[38,34]], stem:true, fill:46},
 };
 const INK = '#17304B';
@@ -492,7 +509,7 @@ grid.innerHTML = DRINKS.map((d, i) => `
     <button class="drink" type="button" data-id="${d.id}" style="--d:${i * 55}ms" aria-label="${d.en}, ${d.he}">
       <span class="glass-wrap">${glassSVG(d)}</span>
       <span class="shelf"></span>
-      <span class="d-en" lang="en" dir="ltr">${d.en}</span>
+      <span class="d-en" lang="en" dir="ltr">${d.en.replace(/(\S+-\S+)/g, '<span style="white-space:nowrap">$1</span>')}</span>
       <span class="d-he">${d.he}</span>
       <span class="d-meta"><span>${TASTE[d.taste[0]]}</span>${strBars(d.tier)}</span>
     </button>
@@ -646,7 +663,7 @@ $('#luckyBtn').addEventListener('click', () => {
 const quiz = $('#quiz'), qBody = $('#qBody');
 const Q_TASTE = [
   ['fresh','רענן וחמצמץ','ליים, לימון, נענע, בזיליקום'],
-  ['tropical','טרופי ופירותי','אננס, קוקוס'],
+  ['tropical','פירותי וטרופי','אננס, קוקוס, מלון'],
   ['bitter','מריר','קמפרי, אפרול'],
   ['creamy','קפה או קרם','ליקר קפה, אספרסו, שמנת'],
   ['savory','מלוח וחריף','עגבניות, טבסקו, פלפל'],
